@@ -35,7 +35,7 @@ body {
 .card:focus-within { outline: 2px solid rgba(99,102,241,0.16); }
 
 /* Button utility */
-.btn { @apply inline-block px-4 py-2 rounded-md bg-primary text-gray-900 font-medium shadow-sm; transition: transform 160ms ease, box-shadow 160ms ease; }
+.btn { @apply inline-block px-4 py-2 rounded-md bg-indigo-500 text-white font-medium shadow-sm; transition: transform 160ms ease, box-shadow 160ms ease; }
 .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 26px rgba(2,6,23,0.6); }
 .btn:focus { outline: 3px solid rgba(99,102,241,0.24); }
 
@@ -49,7 +49,7 @@ body {
 /* Navbar link focus/hover */
 .nav-link { @apply px-2 py-1 rounded-md transition-colors; }
 .nav-link:focus { outline: 3px solid rgba(99,102,241,0.12); }
-.nav-link:hover { @apply text-primary; }
+.nav-link:hover { @apply text-indigo-500; }
 
 /* Skip link utility (visible on focus) */
 .skip-link { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }

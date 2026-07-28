@@ -10,10 +10,10 @@ export default function Navbar(){
       <div className="container mx-auto px-6 md:px-10 lg:px-20 py-3 flex items-center justify-between">
         <a href="#" className="font-bold text-xl tracking-tight">Faizan Habib</a>
         <nav className="space-x-4 hidden md:flex items-center">
-          <a href="#about" aria-label="About section" className="nav-link hover:text-primary reveal reveal-active">About</a>
-          <a href="#skills" aria-label="Skills section" className="nav-link hover:text-primary reveal reveal-active">Skills</a>
-          <a href="#projects" aria-label="Projects section" className="nav-link hover:text-primary reveal reveal-active">Projects</a>
-          <a href="#contact" aria-label="Contact section" className="nav-link hover:text-primary reveal reveal-active">Contact</a>
+          <a href="#about" aria-label="About section" className="nav-link hover:text-indigo-500 reveal reveal-active">About</a>
+          <a href="#skills" aria-label="Skills section" className="nav-link hover:text-indigo-500 reveal reveal-active">Skills</a>
+          <a href="#projects" aria-label="Projects section" className="nav-link hover:text-indigo-500 reveal reveal-active">Projects</a>
+          <a href="#contact" aria-label="Contact section" className="nav-link hover:text-indigo-500 reveal reveal-active">Contact</a>
           <button
             aria-label="toggle-theme"
             onClick={()=>setDark(!dark)}
@@ -23,7 +23,7 @@ export default function Navbar(){
           </button>
         </nav>
         <div className="md:hidden"> 
-          <a href="#contact" className="px-3 py-1 rounded-md bg-primary text-gray-900 font-medium reveal reveal-active">Hire me</a>
+          <a href="#contact" className="px-3 py-1 rounded-md bg-indigo-500 text-white font-medium reveal reveal-active">Hire me</a>
         </div>
       </div>
     </header>

@@ -1,34 +1,26 @@
 import React from 'react'
 import { motion } from 'framer-motion'
-import useReveal from '../hooks/useReveal'
+import React from 'react'
+import { motion } from 'framer-motion'
+
+const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.12 }, transition: { duration: 0.6 } }
 
 export default function Hero() {
-  const ref = useReveal()
   return (
-    <section id="home" ref={ref} className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-16">
-      <div className="reveal">
-        <motion.h1
-          initial={{ y: 20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl md:text-6xl font-extrabold leading-tight"
-        >
-          Hi, I’m <span className="text-primary">Faizan Habib</span>
+    <motion.section id="home" className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-16" {...reveal}>
+      <div>
+        <motion.h1 className="text-4xl md:text-6xl font-extrabold leading-tight" {...reveal}>
+          Hi, I’m <span className="text-indigo-500">Faizan Habib</span>
         </motion.h1>
         
-        <motion.p
-          initial={{ y: 10, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ delay: 0.1 }}
-          className="mt-4 text-lg md:text-xl text-gray-300 max-w-xl"
-        >
+        <motion.p className="mt-4 text-lg md:text-xl text-gray-300 max-w-xl" {...reveal}>
           Full-stack developer building scalable web applications with MERN, FastAPI, and modern REST APIs. I deliver polished UX and robust backend services.
         </motion.p>
 
         <div className="mt-6 flex gap-3">
           <a
             href="#projects"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-accent text-white font-semibold shadow-lg btn"
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500 text-white font-semibold shadow-lg btn"
           >
             View Projects
           </a>
@@ -41,19 +33,19 @@ export default function Hero() {
         </div>
 
         <div className="mt-8">
-          <div className="card reveal">
+          <motion.div className="card" {...reveal}>
             <p className="text-sm text-gray-300">
               Featured — <strong>Full-Stack Portfolio</strong>
             </p>
             <p className="mt-2 text-gray-200">
               Explore production-ready applications created with React, Node.js, MongoDB, FastAPI, and modern deployment workflows.
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
 
       {/* Profile Section */}
-      <div className="flex items-center justify-center reveal">
+      <motion.div className="flex items-center justify-center" {...reveal}>
         <div className="w-full max-w-sm">
           <div className="rounded-3xl overflow-hidden border border-gray-700/40 p-4 bg-gradient-to-br from-gray-800/40 to-gray-900/30">
             {/* ✅ Image from public folder */}
@@ -69,7 +61,7 @@ export default function Hero() {
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </motion.section>
   )
 }

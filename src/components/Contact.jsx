@@ -44,10 +44,10 @@ export default function Contact(){
         <input aria-label="Your name" required value={form.name} onChange={e=>setForm({...form, name:e.target.value})} placeholder="Your name" className="p-3 rounded-md bg-slate-800 border border-slate-700" />
         <input aria-label="Email address" required value={form.email} onChange={e=>setForm({...form, email:e.target.value})} placeholder="Email" className="p-3 rounded-md bg-slate-800 border border-slate-700" />
         <textarea aria-label="Message" required value={form.message} onChange={e=>setForm({...form, message:e.target.value})} placeholder="Message" rows={6} className="p-3 rounded-md bg-slate-800 border border-slate-700 md:col-span-2" />
-        <button type="submit" className="md:col-span-2 inline-flex justify-center px-5 py-3 rounded-full bg-accent text-white font-semibold">
+        <button type="submit" className="md:col-span-2 inline-flex justify-center px-5 py-3 rounded-full bg-emerald-500 text-white font-semibold">
           {status === "sending" ? "Sending..." : "Send Message"}
         </button>
-      </form>
+      </motion.form>
       <div id="contact-status" aria-live="polite" className="mt-4">
         {status === "success" && <p className="text-green-400">Thanks — message sent!</p>}
         {status === "error" && (
