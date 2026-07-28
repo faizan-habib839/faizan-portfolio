@@ -59,6 +59,6 @@ export default function Contact(){
           </div>
         )}
       </div>
-    </section>
+    </motion.section>
   );
 }
