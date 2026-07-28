@@ -1,7 +1,9 @@
 // src/components/Contact.jsx
 import React, { useState } from "react";
+import useReveal from '../hooks/useReveal'
 
 export default function Contact(){
+  const ref = useReveal()
   const [form, setForm] = useState({name:'', email:'', message:''});
   const [status, setStatus] = useState(null); // null | "sending" | "success" | "error"
   const [errors, setErrors] = useState([]);
@@ -35,28 +37,29 @@ export default function Contact(){
   }
 
   return (
-    <section id="contact" className="py-14">
-      <h2 className="text-3xl font-bold">Contact</h2>
-      <p className="text-slate-300 mt-2 max-w-2xl">Want to work together? Send a message.</p>
+    <section id="contact" ref={ref} className="py-14">
+      <h2 className="text-3xl font-bold reveal">Contact</h2>
+      <p className="text-slate-300 mt-2 max-w-2xl reveal">Ready to build your next full-stack product? Send a message and let’s talk about APIs, microservices, and modern web delivery.</p>
 
-      <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl">
-        <input required value={form.name} onChange={e=>setForm({...form, name:e.target.value})} placeholder="Your name" className="p-3 rounded-md bg-slate-800 border border-slate-700" />
-        <input required value={form.email} onChange={e=>setForm({...form, email:e.target.value})} placeholder="Email" className="p-3 rounded-md bg-slate-800 border border-slate-700" />
-        <textarea required value={form.message} onChange={e=>setForm({...form, message:e.target.value})} placeholder="Message" rows={6} className="p-3 rounded-md bg-slate-800 border border-slate-700 md:col-span-2" />
+      <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl reveal" aria-describedby="contact-help">
+        <input aria-label="Your name" required value={form.name} onChange={e=>setForm({...form, name:e.target.value})} placeholder="Your name" className="p-3 rounded-md bg-slate-800 border border-slate-700" />
+        <input aria-label="Email address" required value={form.email} onChange={e=>setForm({...form, email:e.target.value})} placeholder="Email" className="p-3 rounded-md bg-slate-800 border border-slate-700" />
+        <textarea aria-label="Message" required value={form.message} onChange={e=>setForm({...form, message:e.target.value})} placeholder="Message" rows={6} className="p-3 rounded-md bg-slate-800 border border-slate-700 md:col-span-2" />
         <button type="submit" className="md:col-span-2 inline-flex justify-center px-5 py-3 rounded-full bg-accent text-white font-semibold">
           {status === "sending" ? "Sending..." : "Send Message"}
         </button>
       </form>
-
-      {status === "success" && <p className="mt-4 text-green-400">Thanks — message sent!</p>}
-      {status === "error" && (
-        <div className="mt-4 text-red-400">
-          <strong>Failed:</strong>
-          <ul className="list-disc ml-5">
-            {errors.map((e,i)=><li key={i}>{e}</li>)}
-          </ul>
-        </div>
-      )}
+      <div id="contact-status" aria-live="polite" className="mt-4">
+        {status === "success" && <p className="text-green-400">Thanks — message sent!</p>}
+        {status === "error" && (
+          <div className="text-red-400">
+            <strong>Failed:</strong>
+            <ul className="list-disc ml-5">
+              {errors.map((e,i)=><li key={i}>{e}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

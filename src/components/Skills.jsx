@@ -1,28 +1,34 @@
 import React from 'react'
+import useReveal from '../hooks/useReveal'
 
 const skills = [
-  {name: 'React', level: 90},
-  {name: 'Tailwind CSS', level: 88},
-  {name: 'JavaScript', level: 92},
-  {name: 'HTML & CSS', level: 95},
-  {name: 'Git & GitHub', level: 85},
+  {name: 'React', level: 92, color: 'from-emerald-500 to-green-600'},
+  {name: 'JavaScript', level: 90, color: 'from-yellow-500 to-amber-600'},
+  {name: 'Node.js & Express', level: 88, color: 'from-cyan-500 to-blue-600'},
+  {name: 'MongoDB', level: 86, color: 'from-sky-500 to-indigo-600'},
+  {name: 'FastAPI', level: 85, color: 'from-violet-500 to-purple-600'},
+  {name: 'Python', level: 87, color: 'from-amber-500 to-orange-500'},
+  {name: 'REST API Design', level: 90, color: 'from-fuchsia-500 to-pink-600'},
+  {name: 'Tailwind CSS', level: 90, color: 'from-teal-500 to-cyan-600'},
+  {name: 'Docker / Deployment', level: 80, color: 'from-yellow-500 to-amber-600'},
 ]
 
 export default function Skills(){
+  const ref = useReveal()
   return (
-    <section id="skills" className="py-14">
-      <h2 className="text-3xl font-bold">Skills</h2>
-      <p className="text-gray-300 mt-2 max-w-2xl">Technologies and tools I use frequently.</p>
+    <section id="skills" ref={ref} className="py-14">
+      <h2 className="text-3xl font-bold reveal">Skills</h2>
+      <p className="text-gray-300 mt-2 max-w-2xl reveal">Technologies and tools I use frequently.</p>
 
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
         {skills.map(s => (
-          <div key={s.name} className="card">
+          <div key={s.name} className="card reveal">
             <div className="flex justify-between items-center">
               <div className="font-semibold">{s.name}</div>
               <div className="text-sm text-gray-300">{s.level}%</div>
             </div>
             <div className="mt-3 h-2 bg-gray-700 rounded-full overflow-hidden">
-              <div style={{width: `${s.level}%`}} className="h-full rounded-full bg-gradient-to-r from-primary to-accent"></div>
+              <div style={{width: `${s.level}%`}} className={`h-full rounded-full bg-gradient-to-r ${s.color}`}></div>
             </div>
           </div>
         ))}
