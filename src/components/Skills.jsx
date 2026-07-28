@@ -1,5 +1,5 @@
 import React from 'react'
-import useReveal from '../hooks/useReveal'
+import { motion } from 'framer-motion'
 
 const skills = [
   {name: 'React', level: 92, color: 'from-emerald-500 to-green-600'},
@@ -14,15 +14,15 @@ const skills = [
 ]
 
 export default function Skills(){
-  const ref = useReveal()
+  const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.12 }, transition: { duration: 0.6 } }
   return (
-    <section id="skills" ref={ref} className="py-14">
-      <h2 className="text-3xl font-bold reveal">Skills</h2>
-      <p className="text-gray-300 mt-2 max-w-2xl reveal">Technologies and tools I use frequently.</p>
+    <motion.section id="skills" className="py-14" {...reveal}>
+      <motion.h2 className="text-3xl font-bold" {...reveal}>Skills</motion.h2>
+      <motion.p className="text-gray-300 mt-2 max-w-2xl" {...reveal}>Technologies and tools I use frequently.</motion.p>
 
       <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
         {skills.map(s => (
-          <div key={s.name} className="card reveal">
+          <motion.div key={s.name} className="card" {...reveal}>
             <div className="flex justify-between items-center">
               <div className="font-semibold">{s.name}</div>
               <div className="text-sm text-gray-300">{s.level}%</div>
@@ -30,9 +30,9 @@ export default function Skills(){
             <div className="mt-3 h-2 bg-gray-700 rounded-full overflow-hidden">
               <div style={{width: `${s.level}%`}} className={`h-full rounded-full bg-gradient-to-r ${s.color}`}></div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
-    </section>
+    </motion.section>
   )
 }
