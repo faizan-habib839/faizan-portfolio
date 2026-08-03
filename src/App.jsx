@@ -1,4 +1,3 @@
-import React from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -9,7 +8,7 @@ import Footer from './components/Footer'
 
 export default function App(){
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen bg-slate-950 text-slate-100">
       <Navbar />
       <main className="flex-1 container mx-auto px-6 md:px-10 lg:px-20 py-10">
         <Hero />

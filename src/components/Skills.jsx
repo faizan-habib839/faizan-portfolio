@@ -1,34 +1,44 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 
 const skills = [
-  {name: 'React', level: 92, color: 'from-emerald-500 to-green-600'},
-  {name: 'JavaScript', level: 90, color: 'from-yellow-500 to-amber-600'},
-  {name: 'Node.js & Express', level: 88, color: 'from-cyan-500 to-blue-600'},
-  {name: 'MongoDB', level: 86, color: 'from-sky-500 to-indigo-600'},
-  {name: 'FastAPI', level: 85, color: 'from-violet-500 to-purple-600'},
+  {name: 'React', level: 92, color: 'from-emerald-500 to-green-500'},
+  {name: 'JavaScript', level: 90, color: 'from-yellow-400 to-amber-400'},
+  {name: 'Node.js', level: 88, color: 'from-cyan-400 to-blue-500'},
+  {name: 'MongoDB', level: 86, color: 'from-sky-400 to-indigo-500'},
+  {name: 'FastAPI', level: 85, color: 'from-violet-500 to-fuchsia-500'},
   {name: 'Python', level: 87, color: 'from-amber-500 to-orange-500'},
-  {name: 'REST API Design', level: 90, color: 'from-fuchsia-500 to-pink-600'},
-  {name: 'Tailwind CSS', level: 90, color: 'from-teal-500 to-cyan-600'},
-  {name: 'Docker / Deployment', level: 80, color: 'from-yellow-500 to-amber-600'},
+  {name: 'REST API Design', level: 90, color: 'from-fuchsia-500 to-pink-500'},
+  {name: 'Tailwind CSS', level: 90, color: 'from-teal-400 to-cyan-500'},
+  {name: 'Docker', level: 80, color: 'from-yellow-400 to-amber-500'}
 ]
 
-export default function Skills(){
-  const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.12 }, transition: { duration: 0.6 } }
-  return (
-    <motion.section id="skills" className="py-14" {...reveal}>
-      <motion.h2 className="text-3xl font-bold" {...reveal}>Skills</motion.h2>
-      <motion.p className="text-gray-300 mt-2 max-w-2xl" {...reveal}>Technologies and tools I use frequently.</motion.p>
+const reveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.6, ease: [0.24, 0.75, 0.32, 1] }
+}
 
-      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {skills.map(s => (
-          <motion.div key={s.name} className="card" {...reveal}>
-            <div className="flex justify-between items-center">
-              <div className="font-semibold">{s.name}</div>
-              <div className="text-sm text-gray-300">{s.level}%</div>
+export default function Skills(){
+  return (
+    <motion.section id="skills" className="pt-24 pb-14" {...reveal}>
+      <motion.h2 className="text-3xl font-bold text-white" {...reveal}>Skills</motion.h2>
+      <motion.p className="mt-2 max-w-2xl text-slate-300" {...reveal}>
+        Technologies and tools I rely on when building scalable apps and APIs.
+      </motion.p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map(skill => (
+          <motion.div key={skill.name} className="card" {...reveal}>
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-white">{skill.name}</h3>
+                <p className="mt-1 text-sm text-slate-400">Proficiency</p>
+              </div>
+              <div className="text-sm font-semibold text-slate-100">{skill.level}%</div>
             </div>
-            <div className="mt-3 h-2 bg-gray-700 rounded-full overflow-hidden">
-              <div style={{width: `${s.level}%`}} className={`h-full rounded-full bg-gradient-to-r ${s.color}`}></div>
+            <div className="mt-4 h-3 overflow-hidden rounded-full bg-slate-800">
+              <div style={{ width: `${skill.level}%` }} className={`h-full rounded-full bg-gradient-to-r ${skill.color}`}></div>
             </div>
           </motion.div>
         ))}

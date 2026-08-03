@@ -1,62 +1,63 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 
-const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.12 }, transition: { duration: 0.6 } }
+const reveal = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.65, ease: [0.24, 0.75, 0.32, 1] }
+}
 
 export default function Hero() {
   return (
-    <motion.section id="home" className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-16" {...reveal}>
+    <motion.section id="home" className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center py-16" {...reveal}>
       <div>
-        <motion.h1 className="text-4xl md:text-6xl font-extrabold leading-tight" {...reveal}>
-          Hi, I’m <span className="text-indigo-500">Faizan Habib</span>
+        <motion.span className="inline-flex rounded-full bg-emerald-500/10 px-3 py-1 text-xs uppercase tracking-[0.3em] text-emerald-300" {...reveal}>
+          Full-stack developer
+        </motion.span>
+
+        <motion.h1 className="mt-6 text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.05] text-white" {...reveal}>
+          I build web products that scale, convert, and delight users.
         </motion.h1>
-        
-        <motion.p className="mt-4 text-lg md:text-xl text-gray-300 max-w-xl" {...reveal}>
-          Full-stack developer building scalable web applications with MERN, FastAPI, and modern REST APIs. I deliver polished UX and robust backend services.
+
+        <motion.p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300" {...reveal}>
+          Modern applications with React, Node.js, MongoDB, and FastAPI. I design clean interfaces, secure APIs, and production-ready deployments for startups and product teams.
         </motion.p>
 
-        <div className="mt-6 flex gap-3">
-          <a
-            href="#projects"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-emerald-500 text-white font-semibold shadow-lg btn"
-          >
+        <motion.div className="mt-8 flex flex-col sm:flex-row gap-3" {...reveal}>
+          <a href="#projects" className="inline-flex items-center justify-center rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/20 btn">
             View Projects
           </a>
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-gray-600 btn"
-          >
-            Work With Me
+          <a href="#contact" className="inline-flex items-center justify-center rounded-full border border-slate-700 px-6 py-3 text-sm font-semibold text-slate-100 btn">
+            Let&apos;s collaborate
           </a>
-        </div>
+        </motion.div>
 
-        <div className="mt-8">
-          <motion.div className="card" {...reveal}>
-            <p className="text-sm text-gray-300">
-              Featured — <strong>Full-Stack Portfolio</strong>
-            </p>
-            <p className="mt-2 text-gray-200">
-              Explore production-ready applications created with React, Node.js, MongoDB, FastAPI, and modern deployment workflows.
-            </p>
-          </motion.div>
-        </div>
+        <motion.div className="mt-10 grid gap-4 sm:grid-cols-3" {...reveal}>
+          {[
+            { label: 'Web apps launched', value: '12+' },
+            { label: 'APIs built', value: '8+' },
+            { label: 'Days saved with automation', value: '30+' }
+          ].map(stat => (
+            <div key={stat.label} className="rounded-3xl border border-slate-700/50 bg-slate-950/70 p-5 shadow-lg shadow-slate-950/20">
+              <p className="text-sm uppercase tracking-[0.3em] text-slate-400">{stat.label}</p>
+              <p className="mt-3 text-3xl font-semibold text-white">{stat.value}</p>
+            </div>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Profile Section */}
       <motion.div className="flex items-center justify-center" {...reveal}>
-        <div className="w-full max-w-sm">
-          <div className="rounded-3xl overflow-hidden border border-gray-700/40 p-4 bg-gradient-to-br from-gray-800/40 to-gray-900/30">
-            {/* ✅ Image from public folder */}
-            <img
-              src="/profile1.jpg"
-              alt="profile"
-              loading="lazy"
-              className="w-full rounded-xl shadow-lg"
-            />
-            <div className="mt-4 text-center">
-              <h3 className="font-semibold text-lg">Faizan Habib</h3>
-              <p className="text-sm text-gray-300">Full-Stack Engineer — MERN • FastAPI • REST APIs</p>
-            </div>
+        <div className="w-full max-w-md rounded-[2rem] border border-slate-700/50 bg-slate-950/70 p-4 shadow-2xl shadow-slate-950/30 backdrop-blur-xl">
+          <img
+            src="/prfile1.jpeg"
+            alt="Faizan Habib portrait"
+            loading="lazy"
+            className="w-full rounded-[1.75rem] border border-slate-700/40 shadow-xl"
+          />
+          <div className="mt-6 rounded-[1.5rem] bg-slate-900/80 p-6 text-center">
+            <p className="text-sm uppercase tracking-[0.3em] text-emerald-300">Hello, I&apos;m</p>
+            <h2 className="mt-3 text-2xl font-semibold text-white">Faizan Habib</h2>
+            <p className="mt-2 text-slate-300">Full-stack engineer focused on React, Node.js, MongoDB, and fast API-first products.</p>
           </div>
         </div>
       </motion.div>
