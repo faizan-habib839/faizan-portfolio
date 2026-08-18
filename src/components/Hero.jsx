@@ -47,17 +47,26 @@ export default function Hero() {
       </div>
 
       <motion.div className="flex items-center justify-center" {...reveal}>
-        <div className="w-full max-w-md rounded-[2rem] border border-slate-700/50 bg-slate-950/70 p-4 shadow-2xl shadow-slate-950/30 backdrop-blur-xl">
-          <img
-            src="/prfile1.jpeg"
-            alt="Faizan Habib portrait"
-            loading="lazy"
-            className="w-full rounded-[1.75rem] border border-slate-700/40 shadow-xl"
-          />
-          <div className="mt-6 rounded-[1.5rem] bg-slate-900/80 p-6 text-center">
+        <div className="flex flex-col items-center">
+          <div className="relative">
+            <div className="absolute -inset-4 md:-inset-6 rounded-full bg-gradient-to-r from-emerald-500/30 via-indigo-600/20 to-pink-500/20 blur-xl" aria-hidden="true"></div>
+            <img
+              src="/prfile1.png"
+              alt="Faizan Habib portrait"
+              loading="lazy"
+              onError={(e) => { e.currentTarget.src = '/prfile1.jpeg' }}
+              className="relative w-56 h-56 md:w-72 md:h-72 rounded-full object-cover border-4 border-slate-700/30 shadow-xl"
+            />
+          </div>
+
+          <div className="mt-4 text-center">
             <p className="text-sm uppercase tracking-[0.3em] text-emerald-300">Hello, I&apos;m</p>
-            <h2 className="mt-3 text-2xl font-semibold text-white">Faizan Habib</h2>
-            <p className="mt-2 text-slate-300">Full-stack engineer focused on React, Node.js, MongoDB, and fast API-first products.</p>
+            <h2 className="mt-2 text-xl font-semibold text-white">Faizan Habib</h2>
+            <p className="mt-1 text-slate-300 text-sm">Full-stack engineer focused on React, Node.js, MongoDB, and fast API-first products.</p>
+
+            <a href="/Faizan_CV.pdf" download className="mt-4 inline-flex items-center justify-center rounded-full bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950">
+              Download CV
+            </a>
           </div>
         </div>
       </motion.div>
